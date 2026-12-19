@@ -1,8 +1,29 @@
+<div align="center">
+
 # Observatório de Impacto Legislativo (OIL)
 
-> Dados públicos. Leitura transparente.
+**Dados públicos. Leitura transparente.**
 
-O OIL acompanha uma lei e mostra, numa só página, **o que mudou na lei**, **o que os dados oficiais mostram** e **de onde vem cada número**. É um projeto independente e com metodologia aberta. **Nenhum dado fictício é apresentado como real.** A Fase 1 é o dashboard.
+O OIL acompanha uma lei e mostra, numa só página, o que mudou na lei, o que os dados oficiais mostram e de onde vem cada número.
+Metodologia aberta e rastreabilidade até a fonte; nenhum dado fictício é apresentado como real.
+
+[![Código: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-0F172A?style=flat-square)](LICENSE)
+[![Documentação: CC BY 4.0](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-CC%20BY%204.0-1E293B?style=flat-square)](LICENSE-docs)
+[![Dados: públicos e oficiais](https://img.shields.io/badge/dados-p%C3%BAblicos%20e%20oficiais-334155?style=flat-square)](#5-fontes-de-dados)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-0F172A?style=flat-square)](#8-como-rodar-localmente)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-0D9488?style=flat-square)](#6-contrato-da-api)
+[![Next.js](https://img.shields.io/badge/tela-Next.js-1E293B?style=flat-square)](#4-arquitetura)
+[![PostgreSQL 17](https://img.shields.io/badge/banco-PostgreSQL%2017-334155?style=flat-square)](#4-arquitetura)
+
+### Piloto atual: tema Trabalho (escala 6x1)
+
+**PEC 221/2019** (Câmara, id 2233802), que virou a **EC 141/2026**
+
+[1. O que é o projeto](#1-o-que-é-o-projeto) · [2. Metodologia](#2-metodologia-transparente) · [3. Telas](#3-telas-do-piloto-trabalho-escala-6x1) · [4. Arquitetura](#4-arquitetura) · [5. Fontes](#5-fontes-de-dados) · [6. API](#6-contrato-da-api) · [7. Pastas](#7-estrutura-de-pastas) · [8. Rodar](#8-como-rodar-localmente) · [9. Dados](#9-como-carregar-os-dados) · [10. Testes](#10-como-rodar-os-testes) · [11. Contribuição](#11-guia-de-contribuição) · [12. Roteiro](#12-roteiro) · [13. Docs](#13-documentação-complementar) · [14. Licença](#14-licença)
+
+</div>
+
+É um projeto independente e com metodologia aberta. **Nenhum dado fictício é apresentado como real.** A Fase 1 é o dashboard.
 
 O piloto atual é o tema **Trabalho**: a redução da jornada de trabalho (escala 6x1), com a PEC 221/2019 (Câmara, id 2233802), que virou a EC 141/2026.
 
@@ -14,22 +35,22 @@ O piloto atual é o tema **Trabalho**: a redução da jornada de trabalho (escal
 
 ## Sumário
 
-1. [O que é o projeto](#o-que-é-o-projeto)
-2. [Metodologia transparente](#metodologia-transparente)
-3. [Telas do piloto Trabalho](#telas-do-piloto-trabalho-escala-6x1)
-4. [Arquitetura](#arquitetura)
-5. [Fontes de dados](#fontes-de-dados)
-6. [Contrato da API](#contrato-da-api)
-7. [Estrutura de pastas](#estrutura-de-pastas)
-8. [Como rodar localmente](#como-rodar-localmente)
-9. [Como carregar os dados](#como-carregar-os-dados)
-10. [Como rodar os testes](#como-rodar-os-testes)
-11. [Guia de contribuição](#guia-de-contribuição) · [Como adicionar um novo tema](#como-adicionar-um-novo-tema)
-12. [Roteiro](#roteiro)
-13. [Documentação complementar](#documentação-complementar)
-14. [Licença](#licença)
+1. [O que é o projeto](#1-o-que-é-o-projeto)
+2. [Metodologia transparente](#2-metodologia-transparente)
+3. [Telas do piloto Trabalho](#3-telas-do-piloto-trabalho-escala-6x1)
+4. [Arquitetura](#4-arquitetura)
+5. [Fontes de dados](#5-fontes-de-dados)
+6. [Contrato da API](#6-contrato-da-api)
+7. [Estrutura de pastas](#7-estrutura-de-pastas)
+8. [Como rodar localmente](#8-como-rodar-localmente)
+9. [Como carregar os dados](#9-como-carregar-os-dados)
+10. [Como rodar os testes](#10-como-rodar-os-testes)
+11. [Guia de contribuição](#11-guia-de-contribuição) · [Como adicionar um novo tema](#como-adicionar-um-novo-tema)
+12. [Roteiro](#12-roteiro)
+13. [Documentação complementar](#13-documentação-complementar)
+14. [Licença](#14-licença)
 
-## O que é o projeto
+## 1. O que é o projeto
 
 Quando uma lei muda, pouca gente consegue ver de forma simples e honesta o que os dados oficiais estão mostrando. O OIL junta isso em uma página por lei:
 
@@ -40,7 +61,7 @@ Quando uma lei muda, pouca gente consegue ver de forma simples e honesta o que o
 
 O que o OIL **não** faz: interpretação jurídica de vigência, estimativa de efeito causal, dados aproximados, valores fixados no código ou fallback simulado no modo normal.
 
-## Metodologia transparente
+## 2. Metodologia transparente
 
 O detalhe está em [`docs/metodologia-o2.md`](docs/metodologia-o2.md). Em resumo:
 
@@ -69,7 +90,7 @@ O detalhe está em [`docs/metodologia-o2.md`](docs/metodologia-o2.md). Em resumo
   - `atrasado_calendario=true` só quando uma data oficial cadastrada já passou sem o período esperado.
   - Sem coleta válida, a API devolve um erro estruturado ou `disponivel=false`, nunca um valor inventado.
 
-## Telas do piloto Trabalho (escala 6x1)
+## 3. Telas do piloto Trabalho (escala 6x1)
 
 **1 · O que mudou na lei?** Ementa literal, situação na Câmara e no Senado, marcos e fontes da norma.
 
@@ -85,7 +106,7 @@ O detalhe está em [`docs/metodologia-o2.md`](docs/metodologia-o2.md). Em resumo
 
 A página inteira está em [`docs/img/trabalho-6x1-pagina-inteira.png`](docs/img/trabalho-6x1-pagina-inteira.png).
 
-## Arquitetura
+## 4. Arquitetura
 
 ```text
 Navegador ──► Next.js (frontend/, porta 3100)
@@ -112,7 +133,7 @@ Princípios:
 - **CSV protegido contra fórmulas.**
 - **Cabeçalhos CSP e `nosniff`** ficam ativos.
 
-## Fontes de dados
+## 5. Fontes de dados
 
 | Fonte | O que vem | Base / observação |
 | --- | --- | --- |
@@ -125,7 +146,7 @@ Os arquivos do Caged vêm do manifesto conferido por uma pessoa: [`backend/data/
 
 > **Atenção:** os recortes de planilhas em `backend/tests/fixtures/o3/` existem só para os testes automáticos e **não devem ser redistribuídos**. Veja [`backend/tests/fixtures/o3/README.md`](backend/tests/fixtures/o3/README.md).
 
-## Contrato da API
+## 6. Contrato da API
 
 Rotas em `backend/oil/main.py`. O OpenAPI interativo fica em `/docs`.
 
@@ -144,7 +165,7 @@ Versões:
 
   Os números não mudam.
 
-## Estrutura de pastas
+## 7. Estrutura de pastas
 
 ```text
 .
@@ -172,7 +193,7 @@ Versões:
 └── .pre-commit-config.yaml
 ```
 
-## Como rodar localmente
+## 8. Como rodar localmente
 
 Pré-requisitos: **Python 3.13**, **Node.js** (com npm), **Docker** (para o PostgreSQL e os testes) e Git. Os exemplos de PowerShell valem para o Windows. No Linux ou macOS, troque `.\.venv\Scripts\python.exe` por `.venv/bin/python` e `$env:VAR='x'` por `export VAR=x`.
 
@@ -215,7 +236,7 @@ npm start
 
 Abra http://127.0.0.1:3100. Use `OIL_TEST_MODE=1` só nos testes: ele habilita dados de demonstração marcados como simulados. A API e o site escutam só em loopback.
 
-## Como carregar os dados
+## 9. Como carregar os dados
 
 Os jobs fazem **coleta real** das fontes oficiais e gravam no banco. Rode a partir da raiz, com `DATABASE_URL` definida:
 
@@ -235,7 +256,7 @@ Os jobs fazem **coleta real** das fontes oficiais e gravam no banco. Rode a part
 - Para incluir uma nova competência do Caged, atualize `backend/data/caged_manifesto.json` com o hash do arquivo original e a conferência de uma pessoa. A descoberta não é automática.
 - Se uma fonte falhar, o job registra a tentativa e sai com código diferente de zero. Os dados válidos anteriores continuam servidos, marcados como `desatualizado`.
 
-## Como rodar os testes
+## 10. Como rodar os testes
 
 Os testes **não acessam a rede**. As fixtures são respostas gravadas da fonte real, e o replay é sempre marcado como simulado.
 
@@ -280,7 +301,7 @@ Os testes sobem servidores próprios nas portas 3101 e 3102.
 - **Captura real:** com a API em 8766 e o site em 3100, rode `node tests/capture-real.mjs`.
 - **Segredos:** `gitleaks` está configurado em `.gitleaks.toml` e no `pre-commit`.
 
-## Guia de contribuição
+## 11. Guia de contribuição
 
 Contribuições são bem-vindas. Leia a [metodologia](docs/metodologia-o2.md) antes de mudar qualquer número ou texto da tela.
 
@@ -314,7 +335,7 @@ Hoje o código atende **uma lei e um tema**: a lista de leis, os indicadores e a
    - documente a metodologia do novo indicador;
    - rode tudo no Docker local.
 
-## Roteiro
+## 12. Roteiro
 
 Itens que já constam nos documentos do repositório e nos PRs em andamento:
 
@@ -331,7 +352,7 @@ Itens que já constam nos documentos do repositório e nos PRs em andamento:
   - decidir hospedagem e autenticação;
   - empacotar a API e o frontend em contêineres.
 
-## Documentação complementar
+## 13. Documentação complementar
 
 - [`backend/README.md`](backend/README.md) — banco, ingestão, calendário, persistência e limites.
 - [`frontend/README.md`](frontend/README.md) — tela, proxy, proteções e testes.
@@ -341,8 +362,8 @@ Itens que já constam nos documentos do repositório e nos PRs em andamento:
 
 ---
 
-## Licença
+## 14. Licença
 
 - **Código:** licença [MIT](LICENSE). Copyright (c) 2026 Willian Pina.
 - **Documentação:** [CC BY 4.0](LICENSE-docs). Vale para a pasta `docs/` (incluindo as imagens), a metodologia e os textos. Você pode reutilizar e adaptar, desde que cite a fonte. Texto legal oficial: https://creativecommons.org/licenses/by/4.0/legalcode.pt
-- **Dados de terceiros:** os dados do IBGE, da Câmara, do Senado e do MTE/Novo Caged **não** estão cobertos por essas licenças e seguem os termos de cada fonte. Veja [Fontes de dados](#fontes-de-dados). O Novo Caged, por exemplo, é de uso livre com citação da fonte (Decreto nº 8.777/2016). As fixtures de teste não devem ser redistribuídas.
+- **Dados de terceiros:** os dados do IBGE, da Câmara, do Senado e do MTE/Novo Caged **não** estão cobertos por essas licenças e seguem os termos de cada fonte. Veja [Fontes de dados](#5-fontes-de-dados). O Novo Caged, por exemplo, é de uso livre com citação da fonte (Decreto nº 8.777/2016). As fixtures de teste não devem ser redistribuídas.
