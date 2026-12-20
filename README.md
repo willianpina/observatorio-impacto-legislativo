@@ -108,13 +108,7 @@ A página inteira está em [`docs/img/trabalho-6x1-pagina-inteira.png`](docs/img
 
 ## 4. Arquitetura
 
-```text
-Navegador ──► Next.js (frontend/, porta 3100)
-                 └─ /api/oil/*  (proxy no servidor: cache 15 s, limite 60/min)
-                        └─► FastAPI (backend/oil, porta 8766 ou 8000)
-                               └─► PostgreSQL 17 (migrações Alembic)
-Jobs de coleta (CLI, separados da API) ──► Câmara, Senado, IBGE SIDRA, MTE/Novo Caged (HTTPX)
-```
+![Diagrama da arquitetura do Observatório de Impacto Legislativo: o navegador acessa o Next.js (frontend/, porta 3100), cujo proxy no servidor /api/oil/* (cache 15 s, limite 60/min) chama a FastAPI (backend/oil, porta 8766 ou 8000), que lê o PostgreSQL 17 com migrações Alembic; os jobs de coleta (CLI, separados da API) consultam Câmara, Senado, IBGE SIDRA e MTE/Novo Caged via HTTPX e gravam no banco](docs/arquitetura-oil.png)
 
 | Camada | Tecnologia | Onde |
 | --- | --- | --- |
